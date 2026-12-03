@@ -50,7 +50,7 @@ class LinkService:
         link = self.get(code)
         self.repo.increment_clicks(code)
         return link.url
-    
+
     def check_storage(self) -> None:
         """ใช้โดย /healthz: โยน exception ถ้าที่เก็บข้อมูลใช้งานไม่ได้"""
         self.repo.ping()
