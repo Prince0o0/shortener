@@ -67,3 +67,11 @@ make format    # ให้ ruff จัดรูปแบบและแก้ส
 รันเฉพาะบางไฟล์หรือบาง test ได้ เช่น `.venv/bin/pytest tests/test_api.py -k redirect -v`
 
 คำสั่งอื่น: `make clean` ลบ .venv, cache, ไฟล์ coverage และไฟล์ .db
+
+## รันด้วย Docker Compose (บทที่ 4)
+
+    docker compose up -d --build   # build image แล้วเปิด app + redis
+    docker compose ps              # รอให้ทั้งสองตัวขึ้น (healthy)
+    docker compose logs -f app     # ดู log ของแอป
+    docker compose down            # หยุด ข้อมูลใน volume ยังอยู่
+    docker compose down -v         # ลบ volume ด้วย (ข้อมูลหาย)
