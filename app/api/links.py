@@ -25,7 +25,7 @@ def healthz(service: LinkService = Depends(get_service)):
     except Exception as exc:
         log.error("ตรวจฐานข้อมูลไม่ผ่าน", extra={"error": str(exc)})
         return JSONResponse(status_code=503, content={"status": "error", "database": "ใช้งานไม่ได้"})
-    return {"status": "ok", "database": "ok"}   
+    return {"status": "ok", "database": "ok"}
 
 
 @router.post("/api/links", status_code=201)
